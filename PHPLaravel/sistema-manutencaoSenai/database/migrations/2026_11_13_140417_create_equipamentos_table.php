@@ -9,7 +9,7 @@ use function Laravel\Prompts\table;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * cria a tabela de migrations
      */
     public function up(): void
     {
@@ -18,8 +18,8 @@ return new class extends Migration
             $table->string("tag")->unique();
             $table->string("nome");
             $table->string("setor");
-            $table->string("criticidade");
-            $table->string("status");
+            $table->string("criticidade", 20);
+           $table->string('status', 20)->default('OPERANDO');
             $table->timestamps();
         });
     }
