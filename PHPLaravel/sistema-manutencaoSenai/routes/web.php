@@ -1,17 +1,13 @@
 <?php
+declare(strict_types=1);
 
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\EquipamentoController;
-use App\Http\Controllers\OrdemServicoController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CatalogoController;
 
-//1. Redirecionamento para o dashboard
-Route::redirect("/", "/dashboard");
+// Redireciona a raiz para o catalogo da loja de informatica
+Route::redirect('/', '/catalogo');
 
-Route::get("/dashboard", [DashboardController::class , "index"])->name("dashboard");
-
-//Rotas para equipamentos
-Route::resource("equipamentos", EquipamentoController::class)->except(["show"]);
-
-//Rotas para ordens de serviço
-Route::resource("ordens", OrdemServicoController::class)->parameters(["ordens" => "ordem"]);
+// Rotas do catalogo da loja
+Route::prefix('catalogo')->name('catalogo.')->group(function () {
+    Route::get('/', [CatalogoController::class, 'index'])->name('index');
+});

@@ -1,25 +1,23 @@
 <?php
+declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use App\Models\Produto;
 
-class DatabaseSeeder extends Seeder
-{
-    use WithoutModelEvents;
-
+final class DatabaseSeeder extends Seeder {
     /**
-     * Seed the application's database.
+     * Executa a orquestracao da carga de dados da aplicacao.
      */
-    public function run(): void
-    {
-        // User::factory(10)->create();
+    public function run(): void {
+        // 1. Cria as categorias da loja primeiro
+        $this->call(CategoriaSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // 2. Cria os fornecedores e distribuidores
+        $this->call(FornecedorSeeder::class);
+
+        // 3. Cria 100 produtos de informatica associados
+        Produto::factory()->count(100)->create();
     }
 }
